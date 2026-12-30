@@ -252,9 +252,15 @@ export default function BlogPost() {
       <div className="container post-container-grid">
         <article className="post-main-card card">
           {/* Software Preview Dashboard Hero / Image Header */}
-          <div className="post-media-image-header">
+          <div className={`post-media-image-header${post.imageFit === 'contain' ? ' post-media-image-header-contain' : ''}`}>
             {post.imageSrc && (
-              <img src={`/${post.imageSrc}`} alt={post.title} className="post-header-img" fetchpriority="high" decoding="async" />
+              <img
+                src={`/${post.imageSrc}`}
+                alt={post.title}
+                className={`post-header-img${post.imageFit === 'contain' ? ' post-header-img-contain' : ''}`}
+                fetchpriority="high"
+                decoding="async"
+              />
             )}
           </div>
           <div className="post-body-wrapper">
@@ -602,6 +608,17 @@ export default function BlogPost() {
           object-fit: cover;
           object-position: center;
           display: block;
+        }
+
+        .post-media-image-header-contain {
+          background-color: #ffffff;
+          padding: 24px;
+        }
+
+        .post-header-img-contain {
+          object-fit: contain;
+          max-height: 260px;
+          margin: 0 auto;
         }
 
         .post-body-wrapper {

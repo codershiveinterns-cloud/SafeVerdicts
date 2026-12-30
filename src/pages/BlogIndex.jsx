@@ -25,9 +25,15 @@ export default function BlogIndex() {
           <div className="grid grid-3">
             {blogPosts.map((post) => (
               <article key={post.slug} className="card blog-card">
-                <div className="blog-card-media">
+                <div className={`blog-card-media${post.imageFit === 'contain' ? ' blog-card-media-contain' : ''}`}>
                   {post.imageSrc && (
-                    <img src={`/${post.imageSrc}`} alt={post.title} className="blog-media-img" loading="lazy" decoding="async" />
+                    <img
+                      src={`/${post.imageSrc}`}
+                      alt={post.title}
+                      className={`blog-media-img${post.imageFit === 'contain' ? ' blog-media-img-contain' : ''}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   )}
                 </div>
 
@@ -42,9 +48,21 @@ export default function BlogIndex() {
                   </h3>
                   <p className="blog-card-excerpt">{post.excerpt}</p>
 
-                  <Link to={`/blog/${post.slug}`} className="btn-read-more">
-                    Read More
-                  </Link>
+                  <div className="blog-card-actions">
+                    <Link to={`/blog/${post.slug}`} className="btn-read-more">
+                      Read More
+                    </Link>
+                    {post.showCardBuyNow && post.buyNowUrl && (
+                      <a
+                        href={post.buyNowUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-buy-now"
+                      >
+                        Buy Now
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
@@ -140,6 +158,14 @@ export default function BlogIndex() {
           background-color: var(--color-subsurface);
         }
 
+        .blog-card-media-contain {
+          background-color: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12px;
+        }
+
         .custom-vector-card-thumbnail {
           height: 200px;
           background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
@@ -224,6 +250,10 @@ export default function BlogIndex() {
           transition: transform var(--transition-normal);
         }
 
+        .blog-media-img-contain {
+          object-fit: contain;
+        }
+
         .blog-card:hover .blog-media-img {
           transform: scale(1.05);
         }
@@ -300,6 +330,13 @@ export default function BlogIndex() {
           overflow: hidden;
         }
 
+        .blog-card-actions {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
         .btn-read-more {
           display: inline-flex;
           align-items: center;
@@ -321,6 +358,29 @@ export default function BlogIndex() {
           color: white;
           transform: translateY(-2px);
           box-shadow: 0 4px 12px hsl(var(--color-accent-hsl) / 0.2);
+        }
+
+        .btn-buy-now {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          background-color: #EA580C;
+          color: white;
+          font-family: var(--font-heading);
+          font-size: 13px;
+          font-weight: 600;
+          padding: 10px 22px;
+          border-radius: var(--radius-md);
+          text-decoration: none;
+          transition: var(--transition-normal);
+        }
+
+        .btn-buy-now:hover {
+          background-color: #C2410C;
+          color: white;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
         }
       `}</style>
     </div>
